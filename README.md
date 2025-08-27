@@ -28,7 +28,7 @@
 ## News 
 - `[2024/8]` Metric3Dv2 is accepted by TPAMI!
 - `[2024/7/5]` Our stable-diffusion alternative GeoWizard has now been accepted by ECCV 2024! Check NOW the [repository](https://github.com/fuxiao0719/GeoWizard) and [paper](https://arxiv.org/abs/2403.12013) for the finest-grained geometry ever! 🎉🎉🎉
-- `[2024/6/25]` Json files for KITTI datasets now available! Refer to [Training](./training/README.md) for more details 
+- `[2024/6/25]` JSON files for KITTI datasets now available! Refer to [Training](./training/README.md) for more details 
 - `[2024/6/3]` ONNX is supported! We appreciate [@xenova](https://github.com/xenova) for their remarkable efforts! 
 - `[2024/4/25]` Weights for ViT-giant2 model released!  
 - `[2024/4/11]` Training codes are released!
@@ -232,8 +232,8 @@ For ConvNeXt-L, it is
 pip install -r requirements_v1.txt
 ```
 
-### dataset annotation components
-With off-the-shelf depth datasets, we need to generate json annotaions in compatible with this dataset, which is organized by:
+### Dataset annotation format
+With off-the-shelf depth datasets, generate JSON annotations compatible with this repository, organized as:
 ```
 dict(
 	'files':list(
@@ -257,14 +257,14 @@ To generate such annotations, please refer to the "Inference" section.
 ### configs
 In ```mono/configs``` we provide different config setups. 
 
-Intrinsics of the canonical camera is set bellow: 
+Intrinsics of the canonical camera is set below: 
 ```
     canonical_space = dict(
         img_size=(512, 960),
         focal_length=1000.0,
     ),
 ```
-where cx and cy is set to be half of the image size.
+where cx and cy are set to be half of the image size.
 
 Inference settings are defined as
 ```
@@ -272,16 +272,16 @@ Inference settings are defined as
     depth_normalize=(0.3, 150),
     crop_size = (512, 1088),
 ```
-where the images will be first resized as the ```crop_size``` and then fed into the model.
+where the images will be first resized to the ```crop_size``` and then fed into the model.
 
 ## ✈️ Training
 Please refer to [training/README.md](./training/README.md).
 Now we provide complete json files for KITTI fine-tuning.
 
 ## ✈️ Inference
-### News: Improved ONNX support with dynamic shapes (Feature owned by [@xenova](https://github.com/xenova). Appreciate for this outstanding contribution 🚩🚩🚩)
+### News: Improved ONNX support with dynamic shapes (Feature owned by [@xenova](https://github.com/xenova). Appreciate this outstanding contribution 🚩🚩🚩)
 
-Now the onnx supports are availble for all three models with varying shapes. Refer to [issue117](https://github.com/YvanYin/Metric3D/issues/117) for more details.
+Now the ONNX supports are available for all three models with varying shapes. Refer to [issue117](https://github.com/YvanYin/Metric3D/issues/117) for more details.
 
 ### Improved ONNX Checkpoints Available now 
 |      |       Encoder       |      Decoder      |                                               Link                                                |
@@ -292,8 +292,8 @@ Now the onnx supports are availble for all three models with varying shapes. Ref
 
 One additional [reminder](https://github.com/YvanYin/Metric3D/issues/143#issue-2444506808) for using these onnx models is reported by @norbertlink.
 
-### News: Pytorch Hub is supported
-Now you can use Metric3D via Pytorch Hub with just few lines of code:
+### News: PyTorch Hub is supported
+Now you can use Metric3D via PyTorch Hub with just a few lines of code:
 ```python
 import torch
 model = torch.hub.load('yvanyin/metric3d', 'metric3d_vit_small', pretrain=True)
@@ -305,13 +305,13 @@ Supported models: `metric3d_convnext_tiny`, `metric3d_convnext_large`, `metric3d
 
 We also provided a minimal working example in [hubconf.py](https://github.com/YvanYin/Metric3D/blob/main/hubconf.py#L145), which hopefully makes everything clearer.
 
-### News: ONNX Exportation and Inference are supported
+### News: ONNX export and inference are supported
 
-We also provided a flexible working example in [metric3d_onnx_export.py](./onnx/metric3d_onnx_export.py) to export the Pytorch Hub model to ONNX format. We could test with the following commands:
+We also provided a flexible working example in [metric3d_onnx_export.py](./onnx/metric3d_onnx_export.py) to export the PyTorch Hub model to ONNX format. We could test with the following commands:
 
 ```bash
-# Export the model to ONNX model
-python3 onnx/metric_3d_onnx_export.py metric3d_vit_small # metric3d_vit_large/metric3d_convnext_large
+# Export the model to ONNX
+python3 onnx/metric3d_onnx_export.py metric3d_vit_small # metric3d_vit_large/metric3d_convnext_large
 
 # Test the inference of the ONNX model
 python3 onnx/test_onnx.py metric3d_vit_small.onnx
@@ -319,7 +319,7 @@ python3 onnx/test_onnx.py metric3d_vit_small.onnx
 
 [ros2_vision_inference](https://github.com/Owen-Liuyuxuan/ros2_vision_inference) provides a Python example, showcasing a pipeline from image to point clouds and integrated into ROS2 systems.
 
-### Download Checkpoint
+### Download Checkpoints
 |      |       Encoder       |      Decoder      |                                               Link                                                |
 |:----:|:-------------------:|:-----------------:|:-------------------------------------------------------------------------------------------------:|
 | v1-T |    ConvNeXt-Tiny    | Hourglass-Decoder | [Download 🤗](https://huggingface.co/JUGGHM/Metric3D/blob/main/convtiny_hourglass_v1.pth)        |
@@ -330,7 +330,7 @@ python3 onnx/test_onnx.py metric3d_vit_small.onnx
 
 ### Dataset Mode
 1. put the trained ckpt file ```model.pth``` in ```weight/```.
-2. generate data annotation by following the code ```data/gene_annos_kitti_demo.py```, which includes 'rgb', (optional) 'intrinsic', (optional) 'depth', (optional) 'depth_scale'.
+2. generate data annotation by following the code ```data/gene_annos_kitti_demo.py```, which includes 'rgb', (optional) 'intrinsics', (optional) 'depth', (optional) 'depth_scale'.
 3. change the 'test_data_path' in ```test_*.sh``` to the ```*.json``` path. 
 4. run ```source test_kitti.sh``` or ```source test_nyu.sh```.
 
@@ -338,21 +338,21 @@ python3 onnx/test_onnx.py metric3d_vit_small.onnx
 1. put the trained ckpt file ```model.pth``` in ```weight/```.
 2. change the 'test_data_path' in ```test.sh``` to the image folder path. 
 3. run ```source test_vit.sh``` for transformers and ```source test.sh``` for convnets.
-As no intrinsics are provided, we provided by default 9 settings of focal length.
+As no intrinsics are provided, we provide 9 focal length settings by default.
 
-### Metric3D and Droid-Slam
-If you are interested in combining metric3D and monocular visual slam system to achieve the metric slam, you can refer to this [repo](https://github.com/Jianxff/droid_metric).
+### Metric3D and Droid-SLAM
+If you are interested in combining Metric3D and a monocular visual SLAM system to achieve metric SLAM, you can refer to this [repo](https://github.com/Jianxff/droid_metric).
 
-## ❓ Q & A
+## ❓ Q&A
 ### Q1: Why depth maps look good but pointclouds are distorted?
-Because the focal length is not properly set! Please find a proper focal length by modifying codes [here](mono/utils/do_test.py#309) yourself.  
+Because the focal length is not properly set! Please find a proper focal length by modifying codes [here](mono/utils/do_test.py#L309) yourself.  
 
 ### Q2: Why the point clouds are too slow to be generated?
 Because the images are too large! Use smaller ones instead. 
 
 ### Q3: Why predicted depth maps are not satisfactory?
 First be sure all black padding regions at image boundaries are cropped out. Then please try again.
-Besides, metric 3D is not almighty. Some objects (chandeliers, drones...) / camera views (aerial view, bev...) do not occur frequently in the training datasets. We will going deeper into this and release more powerful solutions.
+Besides, Metric3D is not almighty. Some objects (chandeliers, drones...) / camera views (aerial view, BEV...) do not occur frequently in the training datasets. We will go deeper into this and release more powerful solutions.
 
 ## 📧 Citation
 If you use this toolbox in your research or wish to refer to the baseline results published here, please use the following BibTeX entries:

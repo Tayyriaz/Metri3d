@@ -1,5 +1,35 @@
-work_dirs
-show_dirs
-*__pycache__*
-test_dataloader_*
-*.onnx
+# Results and outputs
+results/
+show_dirs/
+*.log
+
+# Pretrained weights (too large for GitHub)
+weight/
+*.pth
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Temporary files
+*.tmp
+*.temp
